@@ -10,10 +10,15 @@ qmk git-submodule
 
 2. Compile
 ```
-bear make SHELL='sh -x' handwired/dactyl_cc:default
+qmk compile -kb handwired/dactyl_cc -km default
 ```
 
-!!! Don't need to perfrom recompilation with bear, only initial.
+For IDE/editor support (clangd, etc.), generate `compile_commands.json` once with:
+```
+qmk compile -kb handwired/dactyl_cc -km default --compiledb
+```
+`qmk generate-compilation-database` is deprecated upstream; `--compiledb` on
+`qmk compile` replaced it.
 
 3. Flash image
 3.1. Activate BOOT mode on the keyboard
